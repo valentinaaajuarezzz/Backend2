@@ -2,6 +2,10 @@
 
 API REST construida con Node.js, Express 5 y MongoDB (Mongoose) siguiendo una arquitectura en capas (`routes → controllers → services → repositories`).
 
+- **URL de producción (API):** https://taskflow-backend-hazel.vercel.app
+- **Swagger UI (local):** `http://localhost:8080/api/docs`
+- **Colección Postman:** [`docs/TASKFLOW API.postman_collection.json`](./docs/TASKFLOW%20API.postman_collection.json)
+
 ---
 
 ## 1. Alcance y Stack Tecnológico
@@ -23,7 +27,7 @@ API REST construida con Node.js, Express 5 y MongoDB (Mongoose) siguiendo una ar
 | Autenticación | JWT (`jsonwebtoken`, tokens con expiración) |
 | Encriptación | `bcrypt` (12 rounds) |
 | Emails | `nodemailer` |
-| Documentación API | Swagger UI (`/api/docs`) + Postman Collection (`docs/TASKFLOW API.postman_collection.json`) |
+| Documentación API | Swagger UI (`/api/docs`) + Postman Collection |
 | Variables de entorno | `dotenv` |
 | Deploy | Vercel (`vercel.json`) / Render / Railway |
 
@@ -31,7 +35,7 @@ API REST construida con Node.js, Express 5 y MongoDB (Mongoose) siguiendo una ar
 
 ## 2. Arquitectura en Capas
 
-```
+```text
 src/
 ├── main.js                  → Punto de entrada, middlewares globales y montaje de routers
 ├── config/                  → Variables de entorno, conexión MongoDB y transporte Nodemailer
@@ -109,15 +113,72 @@ Formato uniforme de respuesta:
 
 ---
 
-## 5. Variables de Entorno (`.env`)
+## 5. Ejemplos de Datos Mock para `POST`
 
-Copiar `.env.example` a `.env` y completar:
+### `POST /api/auth/register`
+```json
+{
+  "username": "maria_utn",
+  "email": "maria.utn@ejemplo.com",
+  "password": "Password123!"
+}
+```
+
+### `POST /api/auth/login`
+```json
+{
+  "email": "maria.utn@ejemplo.com",
+  "password": "Password123!"
+}
+```
+
+### `POST /api/auth/forgot-password`
+```json
+{
+  "email": "maria.utn@ejemplo.com"
+}
+```
+
+### `POST /api/auth/reset-password`
+```json
+{
+  "reset_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "password": "NuevaPassword456!"
+}
+```
+
+### `POST /api/categories` *(Header `Authorization: Bearer <token>`)*
+```json
+{
+  "nombre": "Facultad UTN",
+  "descripcion": "Entregas, parciales y trabajo integrador",
+  "color": "#481A54"
+}
+```
+
+### `POST /api/tasks` *(Header `Authorization: Bearer <token>`)*
+```json
+{
+  "titulo": "Entregar Trabajo Integrador Final",
+  "descripcion": "Subir repositorio a GitHub y validar despliegues en Vercel",
+  "estado": "en_progreso",
+  "prioridad": "alta",
+  "fecha_limite": "2026-12-20",
+  "fk_id_categoria": "675f1a2b3c4d5e6f7a8b9c0d"
+}
+```
+
+---
+
+## 6. Variables de Entorno (`.env` con Conexión a DB)
+
+Copiar `.env.example` a `.env` y completar con tu cadena de conexión a MongoDB (local o MongoDB Atlas):
 
 ```env
 PORT=8080
 URL_BACKEND='http://localhost:8080'
 URL_FRONTEND='http://localhost:5173'
-MONGO_DB_URI='mongodb://localhost:27017'
+MONGO_DB_URI='mongodb://127.0.0.1:27017'
 MONGO_DB_NAME='taskflow_db'
 JWT_SECRET_KEY='tu_clave_secreta_segura'
 JWT_EXPIRES_IN='24h'
@@ -128,19 +189,21 @@ LOGGER_PRIVATE_KEY='clave_para_logs'
 
 ---
 
-## 6. Instalación y Ejecución Local
+## 7. Instalación, Ejecución y Comandos de Prueba
 
 ```bash
 cd Backend
 npm install
 cp .env.example .env
-npm run dev
+npm run dev      # Servidor de desarrollo en http://localhost:8080
+npm start        # Servidor en modo producción
+npm test         # Suite de pruebas unitarias e integración (node:test)
 ```
 
 Documentación interactiva Swagger disponible en `http://localhost:8080/api/docs`.
 
 ---
 
-## 7. Despliegue
+## 8. Despliegue
 
 El proyecto incluye `vercel.json` configurado para desplegar en Vercel (`@vercel/node`) apuntando a `src/main.js`. También puede desplegarse en Render o Railway ejecutando `npm start`.

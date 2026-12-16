@@ -2,6 +2,9 @@
 
 Aplicación web desarrollada en React + Vite con diseño responsivo (320px a 2000px) integrada totalmente con la API REST de TaskFlow.
 
+- **URL de producción (Web):** https://backend2-neon.vercel.app
+- **API conectada:** https://taskflow-backend-hazel.vercel.app
+
 ---
 
 ## 1. Stack Tecnológico
